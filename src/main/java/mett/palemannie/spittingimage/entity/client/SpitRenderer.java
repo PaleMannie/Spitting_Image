@@ -32,9 +32,13 @@ public class SpitRenderer extends EntityRenderer<SpitEntity, LlamaSpitRenderStat
 
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.15F, 0.0F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(renderState.yRot - 90.0F));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(renderState.xRot));
-            nodeCollector.submitModel(this.model, renderState, poseStack, this.model.renderType(SPIT_LOCATION), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, (ModelFeatureRenderer.CrumblingOverlay) null);
+
+            poseStack.rotateDegrees(Axis.YP, renderState.yRot - 90.0F);
+            poseStack.rotateDegrees(Axis.ZP, renderState.xRot);
+
+
+            nodeCollector.submitModel(this.model, renderState, poseStack, this.model.renderType(SPIT_LOCATION), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor);
+
             poseStack.popPose();
             super.submit(renderState, poseStack, nodeCollector, cameraRenderState);
         }
